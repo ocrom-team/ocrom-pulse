@@ -50,8 +50,8 @@ async function copyText(text, label = 'Copied to clipboard') {
   }
 }
 
-async function api(path, { method = 'GET', data } = {}) {
-  const headers = data ? { 'Content-Type': 'application/json' } : {};
+async function api(path, { method = 'GET', data, headers: extraHeaders = {} } = {}) {
+  const headers = { ...extraHeaders, ...(data ? { 'Content-Type': 'application/json' } : {}) };
   const res = await fetch(`/api/v1${path}`, {
     method,
     headers,
@@ -354,7 +354,9 @@ async function renderAnalytics() {
   const resetBtn = el('button', { type: 'button', class: 'button', title: 'Clear all data to test from zero' }, 'Clear Data');
   resetBtn.addEventListener('click', async () => {
     if (confirm('Clear all telemetry records to start from zero with real Godot data?')) {
-      await api('/reset-data', { method: 'POST' });
+      const resetToken = prompt('Enter the server PULSE_RESET_TOKEN to authorize this destructive action:');
+      if (!resetToken) return;
+      await api('/reset-data', { method: 'POST', headers: { Authorization: `Bearer ${resetToken}` } });
       toast('All telemetry reset! Waiting for live Godot events.');
       await render();
     }

@@ -21,6 +21,14 @@
 | **OpenUPM (`pro.neocrom.pulse`)** | [openupm.com/packages/pro.neocrom.pulse](https://openupm.com/packages/pro.neocrom.pulse/) *(Merged via [#7280](https://github.com/openupm/openupm/pull/7280))* |
 | **Notion Knowledge Base** | [Neocrom Pulse Docs](https://app.notion.com/p/42342660dfda81e9bd1acd4e9acf5785) |
 
+## v0.3.2 — Ocrom Hosted Pulse
+
+- Added hosted Ocrom setup links and endpoint instructions for SDK projects.
+- Added Godot editor setup for hosted projects while preserving local project creation for self-hosted servers.
+- Added a public Pulse health check for the editor connection test.
+- Aligned the Godot, Unity, Web, local API, and package version identifiers at 0.3.2.
+- Protected the local destructive reset action: it is disabled by default and requires a private PULSE_RESET_TOKEN of at least 32 characters.
+
 ## Quickstart
 
 ### Use Ocrom Hosted Pulse

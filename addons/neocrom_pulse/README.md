@@ -1,4 +1,4 @@
-# Neocrom Pulse — Godot 4 Plugin (v0.3.1)
+# Neocrom Pulse — Godot 4 Plugin (v0.3.2)
 
 Lightweight, modular, privacy-first game analytics and telemetry SDK for **Godot 4.x** (GDScript & C#/.NET), built for the [Neocrom](https://neocrom.pro) ecosystem.
 
@@ -18,7 +18,7 @@ Lightweight, modular, privacy-first game analytics and telemetry SDK for **Godot
 
 1. Install via the **Godot Asset Library** (or copy `addons/neocrom_pulse/` into your project's `res://addons/`).
 2. Enable **Neocrom Pulse** under **Project → Project Settings → Plugins**.
-3. Open the **Neocrom Pulse** bottom panel in the Godot Editor to set your credentials and click **Test Connection (/health)**.
+3. Open the **Neocrom Pulse** bottom panel in the Godot Editor to set your credentials and click **Test Connection**.
 
 ## Quick Usage (GDScript)
 
@@ -54,6 +54,16 @@ public partial class Main : Node
     }
 }
 ```
+
+## Use Ocrom Hosted Pulse
+
+Hosted Pulse is available on Ocrom by invitation. Open [the Pulse page](https://ocrom.net/#pulse) and use the developer dashboard to create a project and copy its project ID and ingest key. In the Godot editor, choose **Use Ocrom Hosted Pulse** to open the setup page, then enter the copied values and set `endpoint_url` to:
+
+```text
+https://pulse.ocrom.net/api/v1/ingest
+```
+
+Click **Test Connection** to check the hosted service, then send a test event. Keep player consent enabled before collecting telemetry. Project creation happens in the Ocrom account dashboard; **Create Local Project** is for a self-hosted Pulse API.
 
 ## License
 

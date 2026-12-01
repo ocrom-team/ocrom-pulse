@@ -14,13 +14,26 @@
 | Platform | Status / Entry Point |
 | :--- | :--- |
 | **Neocrom HQ** | [neocrom.pro](https://neocrom.pro) |
-| **GitHub Repository & Releases** | [neocrom-team/neocrom-pulse](https://github.com/neocrom-team/neocrom-pulse) · [Release v0.3.1](https://github.com/neocrom-team/neocrom-pulse/releases/tag/v0.3.1) |
+| **Ocrom Hosted Pulse (invite beta)** | [ocrom.net/#pulse](https://ocrom.net/#pulse) · telemetry endpoint `https://pulse.ocrom.net/api/v1/ingest` |
+| **GitHub Repository & Releases** | [neocrom-team/neocrom-pulse](https://github.com/neocrom-team/neocrom-pulse) · [Release v0.3.2](https://github.com/neocrom-team/neocrom-pulse/releases/tag/v0.3.2) |
 | **Godot Asset Library** | [Asset #25115](https://godotengine.org/asset-library/asset/edit/25115) *(Pending Moderator Approval)* |
 | **Unity Package Manager (Git)** | `https://github.com/neocrom-team/neocrom-pulse.git?path=/sdk/unity` |
 | **OpenUPM (`pro.neocrom.pulse`)** | [openupm.com/packages/pro.neocrom.pulse](https://openupm.com/packages/pro.neocrom.pulse/) *(Merged via [#7280](https://github.com/openupm/openupm/pull/7280))* |
 | **Notion Knowledge Base** | [Neocrom Pulse Docs](https://app.notion.com/p/42342660dfda81e9bd1acd4e9acf5785) |
 
+## v0.3.2 — Ocrom Hosted Pulse
+
+- Added hosted Ocrom setup links and endpoint instructions for SDK projects.
+- Added Godot editor setup for hosted projects while preserving local project creation for self-hosted servers.
+- Added a public Pulse health check for the editor connection test.
+- Aligned the Godot, Unity, Web, local API, and package version identifiers at 0.3.2.
+- Protected the local destructive reset action: it is disabled by default and requires a private PULSE_RESET_TOKEN of at least 32 characters.
+
 ## Quickstart
+
+### Use Ocrom Hosted Pulse
+
+Hosted Pulse is an invitation beta on [ocrom.net](https://ocrom.net/#pulse). Create a project in the Ocrom developer dashboard, copy its project ID and ingest key, and configure your SDK to send telemetry to `https://pulse.ocrom.net/api/v1/ingest`. In the Godot editor, use **Use Ocrom Hosted Pulse** to open project setup. The endpoint is configurable, so the same SDK can also send to a self-hosted Pulse server. Telemetry remains gated by each player's consent.
 
 ### 1. Start the Neocrom Telemetry API & Analytics Dashboard
 
@@ -29,6 +42,8 @@ Requires **Node.js >= 22.13** (uses built-in `node:sqlite`, zero external `npm` 
 ```bash
 npm start
 ```
+
+The dashboard's **Clear Data** action is disabled unless the server has PULSE_RESET_TOKEN set to a random value of at least 32 characters. Keep this secret private; it authorizes deleting all local telemetry records.
 
 Open **http://127.0.0.1:4318** to inspect:
 - **Analytics Dashboard** (sessions, active duration, FPS avg/P95, RAM, load times, OS/GPU/RAM cohorts, deduplicated errors, live ingest stream)

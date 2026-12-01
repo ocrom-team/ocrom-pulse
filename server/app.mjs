@@ -1,4 +1,5 @@
 import { createServer } from 'node:http';
+import { timingSafeEqual } from 'node:crypto';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
 import { openDatabase, seedDemoDataIfEmpty } from './db.mjs';
@@ -104,6 +105,16 @@ export function createNeocromPulseServer({
       }
 
       if (req.method === 'POST' && pathname === '/api/v1/reset-data') {
+        const expected = Buffer.from(process.env.PULSE_RESET_TOKEN ?? '');
+        const provided = Buffer.from(req.headers.authorization?.match(/^Bearer (.+)$/i)?.[1] ?? '');
+        const authorized = expected.length >= 32 && provided.length === expected.length && timingSafeEqual(provided, expected);
+        if (!authorized) {
+          const enabled = expected.length >= 32;
+          sendJson(res, enabled ? 403 : 503, {
+            error: enabled ? 'Invalid reset token.' : 'Reset is disabled; configure PULSE_RESET_TOKEN with at least 32 characters.',
+          });
+          return;
+        }
         db.exec(`
           DELETE FROM sessions;
           DELETE FROM daily_rollups;

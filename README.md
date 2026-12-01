@@ -35,6 +35,8 @@ Requires **Node.js >= 22.13** (uses built-in `node:sqlite`, zero external `npm` 
 npm start
 ```
 
+The dashboard's **Clear Data** action is disabled unless the server has PULSE_RESET_TOKEN set to a random value of at least 32 characters. Keep this secret private; it authorizes deleting all local telemetry records.
+
 Open **http://127.0.0.1:4318** to inspect:
 - **Analytics Dashboard** (sessions, active duration, FPS avg/P95, RAM, load times, OS/GPU/RAM cohorts, deduplicated errors, live ingest stream)
 - **Public Game DB** (*k*-anonymized benchmarks contributed voluntarily)

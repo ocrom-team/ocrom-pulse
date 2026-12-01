@@ -101,14 +101,19 @@ func _build_setup_tab() -> void:
 	actions.add_child(btn_save)
 
 	var btn_ping := Button.new()
-	btn_ping.text = "Test Connection (/health)"
+	btn_ping.text = "Test Connection"
 	btn_ping.pressed.connect(_on_test_connection)
 	actions.add_child(btn_ping)
 
 	var btn_create := Button.new()
-	btn_create.text = "1-Click Create Project"
+	btn_create.text = "Create Local Project"
 	btn_create.pressed.connect(_on_create_project)
 	actions.add_child(btn_create)
+
+	var btn_hosted := Button.new()
+	btn_hosted.text = "Use Ocrom Hosted Pulse"
+	btn_hosted.pressed.connect(func(): OS.shell_open("https://ocrom.net/#pulse/dashboard"))
+	actions.add_child(btn_hosted)
 
 	var btn_reload := Button.new()
 	btn_reload.text = "Reload"
@@ -252,6 +257,10 @@ func _on_test_connection() -> void:
 
 
 func _on_create_project() -> void:
+	if _get_api_base() == "https://pulse.ocrom.net":
+		OS.shell_open("https://ocrom.net/#pulse/dashboard")
+		_set_status("[color=#93c5fd]Create the hosted project in your Ocrom dashboard, then paste its project ID and ingest key here.[/color]")
+		return
 	_pending_action = "create_project"
 	var pid := _ed_project_id.text.strip_edges().to_lower()
 	if pid.length() < 3:
@@ -280,7 +289,7 @@ func _on_send_test_event() -> void:
 		"project_id": pid,
 		"session_id": "editor_test_" + str(now),
 		"sent_at": now,
-		"sdk": {"name": "neocrom-pulse-godot-editor", "version": "0.3.1"},
+		"sdk": {"name": "neocrom-pulse-godot-editor", "version": "0.3.2"},
 		"engine": {"name": "godot", "version": Engine.get_version_info().get("string", "4.x"), "app_version": _ed_app_version.text, "environment": ENV_OPTIONS[_opt_env.selected]},
 		"consent": {"gameplay": true, "performance": false, "errors": false, "hardware": false, "public_benchmark": false},
 		"events": [{"type": "custom", "ts": now, "name": "editor_ping"}],

@@ -10,10 +10,10 @@ config_version=5
 
 [application]
 
-config/name="Neocrom Pulse"
+config/name="Ocrom Pulse"
 run/main_scene="res://demo/demo_scene.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="res://addons/neocrom_pulse/icon.png"
 
 [autoload]
 

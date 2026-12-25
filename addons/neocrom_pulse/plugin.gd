@@ -47,7 +47,7 @@ func _enter_tree() -> void:
 		ProjectSettings.save()
 	add_autoload_singleton(AUTOLOAD_NAME, AUTOLOAD_PATH)
 	_dock = DOCK_SCRIPT.new()
-	add_control_to_bottom_panel(_dock, "Neocrom Pulse")
+	add_control_to_bottom_panel(_dock, "Ocrom Pulse")
 
 
 func _exit_tree() -> void:
@@ -59,11 +59,11 @@ func _exit_tree() -> void:
 
 
 func _get_plugin_name() -> String:
-	return "Neocrom Pulse"
+	return "Ocrom Pulse"
 
 
 func _get_plugin_icon() -> Texture2D:
-	const ICON_PATH := "res://addons/neocrom_pulse/icon.svg"
+	const ICON_PATH := "res://addons/neocrom_pulse/icon.png"
 	if ResourceLoader.exists(ICON_PATH):
 		return load(ICON_PATH) as Texture2D
 	return null
